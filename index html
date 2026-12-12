@@ -1,0 +1,82 @@
+!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication BD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#151515;border-bottom:1px solid #333}
+.logo{font-size:25px;font-weight:bold;color:#00d084}
+nav{display:flex;justify-content:space-around;padding:14px;background:#151515}
+nav span{color:#ddd}
+main{padding:15px;max-width:600px;margin:auto}
+h2{font-size:21px}
+.stories{display:flex;gap:12px;overflow:auto;padding:12px 0}
+.story{min-width:65px;height:65px;border:2px solid #00d084;border-radius:50%;display:grid;place-items:center}
+.card{background:#191919;padding:15px;border-radius:12px;margin:15px 0}
+textarea{width:100%;background:#292929;color:white;border:0;border-radius:8px;padding:12px}
+button{background:#00a86b;color:white;border:0;border-radius:8px;padding:10px 16px;margin-top:10px}
+.post{border-bottom:1px solid #333;padding:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CB | Communication BD</div>
+  <p>Connect with everyone</p>
+</header>
+<nav>
+  <span>হোম</span>
+  <span>বন্ধু</span>
+  <span>বার্তা</span>
+  <span>প্রোফাইল</span>
+</nav>
+<main>
+  <h2>স্টোরি</h2>
+  <div class="stories">
+    <div class="story">+</div>
+    <div class="story">বন্ধু</div>
+    <div class="story">বন্ধু</div>
+    <div class="story">বন্ধু</div>
+  </div>
+
+  <div class="card">
+    <h3>কী ভাবছেন?</h3>
+    <textarea id="postText" rows="3" placeholder="আপনার মনের কথা লিখুন..."></textarea>
+    <button onclick="addPost()">পোস্ট করুন</button>
+  </div>
+
+  <h2>নতুন পোস্ট</h2>
+  <div id="posts" class="card">
+    <div class="post">
+      <b>Communication BD</b>
+      <p>স্বাগতম আমাদের নতুন প্ল্যাটফর্মে!</p>
+      <button onclick="likePost(this)">♡ লাইক</button>
+    </div>
+  </div>
+</main>
+<script>
+function addPost(){
+  const box=document.getElementById("postText");
+  if(!box.value.trim()) return;
+  const post=document.createElement("div");
+  post.className="post";
+  const name=document.createElement("b");
+  name.textContent="আপনি";
+  const content=document.createElement("p");
+  content.textContent=box.value;
+  const btn=document.createElement("button");
+  btn.textContent="♡ লাইক";
+  btn.onclick=function(){likePost(btn)};
+  post.append(name,content,btn);
+  document.getElementById("posts").prepend(post);
+  box.value="";
+}
+function likePost(btn){
+  btn.textContent=btn.textContent.includes("লাইক")?"♥ লাইক":"♡ লাইক";
+}
+</script>
+</body>
+</html>
+HTML
